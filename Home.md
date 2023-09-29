@@ -1,1 +1,9 @@
 Welcome to the chatlog wiki!
+
+# ChatLog Design Documents
+
+* [Feature List](https://github.com/SwathiBalasubramanyam/chatlog/wiki/MVP-List)
+* [Database Schema](https://github.com/SwathiBalasubramanyam/chatlog/wiki/Database-Schema)
+* [Sample State](https://github.com/SwathiBalasubramanyam/chatlog/wiki/Sample-state)
+* [Frontend Routes and Components](https://github.com/SwathiBalasubramanyam/chatlog/wiki/Frontend-Routes-and-components)
+* [Backend Routes](https://github.com/SwathiBalasubramanyam/chatlog/wiki/Backend-Routes)
