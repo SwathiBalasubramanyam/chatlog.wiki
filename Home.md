@@ -1,4 +1,4 @@
-Welcome to the chatlog wiki!
+Welcome to the ChatLog wiki!
 
 # ChatLog Design Documents
 
