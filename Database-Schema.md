@@ -86,6 +86,7 @@
 | `recipient_id` | integer   | foreign key           |
 | `channel_id`   | integer   | foreign key           |
 
+
 * index on `sender_id not null`
 * index on `recipient_id`
 * `type` should be on e of `['ChannelMessage', 'DirectMessage', 'ThreadMessage']`
