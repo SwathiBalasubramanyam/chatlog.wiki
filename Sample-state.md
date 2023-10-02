@@ -1,52 +1,157 @@
-```
-{
-  entities: {
-    chirps: {
-      1: {
-        id: 1,
-        body: "bluebirds like blueberries",
-        authorId: 11,
-      },
-      2: {
-        id: 2,
-        body: "bluebirds also like blue potatoes",
-        authorId: 25,
-      },
-      3: {
-        id: 3,
-        body: "bluebirds are more like fruit",
-        authorId: 11,
-      }
-    },
-    users: {
-      11: {
-        id: 11,
-        username: "blue_macaw",
-        imgUrl: null       
-      },
-      25: {
-        id: 25,
-        username: "blue_toucan",
-        imgUrl: "https://cdn.pixabay.com/photo/2015/10/01/16/43/toucan-967334_960_720.jpg"
-      }
-    },
-    likes: {
-        1: {
-           id: 1, 
-           userId: 2,
-           chirpId: 1
+```{
+	entities: {
+        currentUser: {
+            userId: 1,
+            allWorkspacesForUser: [1,2],
+            currentWorkspaceId: 1,
+            currentChannelId: 2,
+            allChannelsForWorkspace: [1,2,3]
         }
-    }
-  },
-  ui: {
-    loading: true/false,
-    modal: true/false
-  },
-  errors: {
-    login: ["Incorrect username/password combination"],
-    chirpForm: ["Chirp body cannot be blank"],
-  },
-  session: { currentUserId: 25 }
-}
+		workspaces: {
+            1: {
+                id: 1,
+                name: "",
+                url: "",
+                workspaceIcon: "",
+                owner: true/false
+            },
+            2: {
+                id: 4,
+                name: "",
+                url: "",
+                workSpaceIcon: "",
+                owner: true/false
+            }
+        },
+        workspaceUsers: {
+            1: {
+                id: 1,
+                userId: 1,
+                workspaceId: 1,
+                title: "Title of user w.r.t workspace",
+                status: "Vacationing",
+                role: "owner",
+                email: "",
+                fullName: "",
+                displayName: "",
+                aboutMe: "",
+                namePronunciation: ""
 
+            },
+            2: {
+                id: 2,
+                userId: 2,
+                workspaceId: 1,
+                title: "Title of user w.r.t workspace",
+                status: "Vacationing"
+                role: "owner",
+                email: "",
+                fullName: "",
+                displayName: "",
+                aboutMe: "",
+                namePronunciation: ""
+            },
+            3: {
+                id: 3,
+                userId: 3,
+                workspaceId: 1,
+                title: "Title of user w.r.t workspace",
+                status: "Vacationing"
+                role: "owner",
+                email: "",
+                fullName: "",
+                displayName: "",
+                aboutMe: "",
+                namePronunciation: ""
+            }
+        }
+		channels: {
+            1: {
+                id: 1,
+                ownerId: 1,
+                workSpaceId: 1,
+                name: "general",
+                description: "This channel is for team-wide communication and announcements. All team members are in this channel.",
+                members: {
+                    1: {
+                        id: 1,
+                        role: "owner"
+                    },
+                    2: {
+                        id: 2,
+                        role: "admin"
+                    },
+                    3: {
+                        id: 3,
+                        role: "member"
+                    }
+                },
+                messages: [1,2,3]
+            },
+            2: {
+                id: 2,
+                ownerId: 1,
+                workSpaceId: 1,
+                name: "random",
+                description: "This channel is for... well, everything else. It’s a place for team jokes, spur-of-the-moment ideas, and funny GIFs. Go wild!",
+                members: {
+                    1: {
+                        id: 1,
+                        role: "owner"
+                    },
+                    2: {
+                        id: 2,
+                        role: "admin"
+                    },
+                    3: {
+                        id: 3,
+                        role: "member"
+                    }
+                },
+                messages: [4,5]
+            },
+            3: {
+                id: 2,
+                ownerId: 2,
+                workSpaceId: 1,
+                name: "project chatLog",
+                description: "This channel is to discuss progress on chatLog",
+                members: members: {
+                    1: {
+                        id: 1,
+                        role: "owner"
+                    },
+                    3: {
+                        id: 3,
+                        role: "member"
+                    }
+                },
+                messages: []
+            }
+        },
+        messages : {
+            1: {
+                id: 1,
+                context: "Hello all",
+                senderId: 1,
+                type: channelMessage/directMessage/threadMessage,
+                recepientId: 2/null,
+                channelId: 1,
+                messageId: null
+            }
+        }
+	},
+	session: {
+		currentUserId: 1
+	},
+	ui: {
+		modalOpen: true/false,
+        loading: true/false
+	},
+	errors: {
+		userErrors: [],
+		sessionErrors: [],
+		postErrors: []
+	}
+}
 ```
