@@ -153,5 +153,4 @@
 		sessionErrors: [],
 		postErrors: []
 	}
-}
-```
+}```
