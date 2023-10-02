@@ -17,7 +17,7 @@
 * `has_many :workspaces through: user_workspaces`
 
 
-### `user_workspaces`
+### `workspace_users`
 
 | Column Name    | Data Type | Details                       |
 |----------------|-----------|-------------------------------|
