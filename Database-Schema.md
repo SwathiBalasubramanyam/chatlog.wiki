@@ -13,23 +13,24 @@
 
 * index on `email, unique: true`
 * index on `session_token, unique: true`
-* `has_many :user_workspaces`
-* `has_many :workspaces through: user_workspaces`
+* `has_many :member_workspaces`
+* `has_many :workspaces through: member_workspaces`
 
 
-### `workspace_users`
+### `workspace_members`
 
 | Column Name    | Data Type | Details                       |
 |----------------|-----------|-------------------------------|
 | `id`           | integer   | not null, primary key         |
-| `user_id`      | integer   | not null, foreign Key         |
+| `member_id`    | integer   | not null, foreign Key         |
 | `workspace_id` | integer   | not null, foreign Key         |
 | `title`        | string    |                               |
 | `status`       | string    |                               |
 | `role`         | string    | not null                      |
 
-* index on `user_id, workspace_id, unique: true`
-* `belongs_to user`
+* index on `member_id, workspace_id, unique: true`
+* `belongs_to member`
+* `belongs_to workspace`
 * `status` can be from a list of options
 * `role` can be one of `[admin, member]`
 
@@ -46,8 +47,8 @@
 
 * index on `owner_id`
 * index on `name unique`
-* `has_many :workspace_users`
-* `has_many :members through: workspace_users`
+* `has_many :workspace_members`
+* `has_many :members through: workspace_members`
 * `has_many :channels`
 
 ### `channels`
