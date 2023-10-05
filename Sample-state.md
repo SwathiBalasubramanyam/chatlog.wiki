@@ -1,11 +1,11 @@
 ```{
 	entities: {
         currentUser: {
-            userId: 1,
-            allWorkspacesForUser: [1,2],
+            id: 1,
+            workspacesForUser: [1,2],
             currentWorkspaceId: 1,
             currentChannelId: 2,
-            allChannelsForWorkspace: [1,2,3]
+            channelsForWorkspace: [1,2,3]
         }
 		workspaces: {
             1: {
@@ -23,14 +23,14 @@
                 owner: true/false
             }
         },
-        workspaceUsers: {
+        workspaceMembers: {
             1: {
                 id: 1,
-                userId: 1,
+                memberId: 1,
                 workspaceId: 1,
                 title: "Title of user w.r.t workspace",
                 status: "Vacationing",
-                role: "owner",
+                role: "admin",
                 email: "",
                 fullName: "",
                 displayName: "",
@@ -40,11 +40,11 @@
             },
             2: {
                 id: 2,
-                userId: 2,
+                memberId: 2,
                 workspaceId: 1,
                 title: "Title of user w.r.t workspace",
                 status: "Vacationing"
-                role: "owner",
+                role: "member",
                 email: "",
                 fullName: "",
                 displayName: "",
@@ -53,11 +53,11 @@
             },
             3: {
                 id: 3,
-                userId: 3,
+                memberId: 3,
                 workspaceId: 1,
                 title: "Title of user w.r.t workspace",
                 status: "Vacationing"
-                role: "owner",
+                role: "member",
                 email: "",
                 fullName: "",
                 displayName: "",
@@ -72,20 +72,7 @@
                 workSpaceId: 1,
                 name: "general",
                 description: "This channel is for team-wide communication and announcements. All team members are in this channel.",
-                members: {
-                    1: {
-                        id: 1,
-                        role: "owner"
-                    },
-                    2: {
-                        id: 2,
-                        role: "admin"
-                    },
-                    3: {
-                        id: 3,
-                        role: "member"
-                    }
-                },
+                members: [1,2,3],
                 messages: [1,2,3]
             },
             2: {
@@ -94,20 +81,7 @@
                 workSpaceId: 1,
                 name: "random",
                 description: "This channel is for... well, everything else. It’s a place for team jokes, spur-of-the-moment ideas, and funny GIFs. Go wild!",
-                members: {
-                    1: {
-                        id: 1,
-                        role: "owner"
-                    },
-                    2: {
-                        id: 2,
-                        role: "admin"
-                    },
-                    3: {
-                        id: 3,
-                        role: "member"
-                    }
-                },
+                members: [1,2,3],
                 messages: [4,5]
             },
             3: {
@@ -116,16 +90,7 @@
                 workSpaceId: 1,
                 name: "project chatLog",
                 description: "This channel is to discuss progress on chatLog",
-                members: members: {
-                    1: {
-                        id: 1,
-                        role: "owner"
-                    },
-                    3: {
-                        id: 3,
-                        role: "member"
-                    }
-                },
+                members: [1,3],
                 messages: []
             }
         },
@@ -133,16 +98,14 @@
             1: {
                 id: 1,
                 context: "Hello all",
-                senderId: 1,
-                type: channelMessage/directMessage/threadMessage,
-                recepientId: 2/null,
+                ownerId: 1,
                 channelId: 1,
                 messageId: null
             }
         }
 	},
 	session: {
-		currentUserId: 1
+		user: userObject
 	},
 	ui: {
 		modalOpen: true/false,
