@@ -6,7 +6,7 @@
   * `SignUpPage`
 * `/get-started/landing`
   * `CreateWorkspacePage`
-* `/client/:workspaceId/
+* `/client/:workspaceId/`
   * `workspacePage`
      * `navBar`
         * `searchBar`
